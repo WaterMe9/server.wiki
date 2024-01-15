@@ -15,7 +15,7 @@ JPA metamodel must not be empty
 
 ### 해결방법 
 1. @EnableJpaAuditing을 main클래스가 아닌, 별도의 설정클래스로 해당 어노테이션을 분리시킨다.
-2. JPA관련 빈(JpaMetaModelMappingContext)를 테스트클래스에 한정하여 MockBean으로 등록시킨다.  
+2. JPA Auditing 관련 빈(JpaMetaModelMappingContext)를 테스트클래스에 한정하여 MockBean으로 등록시킨다.  
 
 2번의 경우, JPA Auditing에 관련이 없더라도 @MvcWebTest를 사용하는 모든 테스트클래스 @MockBean(JpaMetaModelMappingContext.class)를 붙혀줘야 하기 때문에, 1번방법을 사용하여 해결하였습니다.  
 
